@@ -3,23 +3,27 @@ layout: ../layouts/AboutLayout.astro
 title: "About"
 ---
 
-👋 Hi, I’m Simon — a software engineer with over 15 years of experience building reliable, large-scale systems on the Microsoft stack.
+👋 Hi, I’m Simon. I design and deliver cloud systems built to last, and I’ve been doing it on the Microsoft stack for over 15 years.
 
-<figure class="mx-auto my-8 text-center">
-  <img
-    src="/assets/me.jpg"
-    alt="Portrait of Simon Berube"
-    loading="lazy"
-    decoding="async"
-    width="1200"
-    height="800"
-    sizes="(min-width: 1024px) 800px, (min-width: 640px) 600px, 90vw"
-    class="w-full rounded-md object-cover shadow-md shadow-black/15 dark:shadow-black/40 bg-muted/30 mx-auto"
-  />
-</figure>
+## What I build
 
-I’ve worked across diverse domains — e-commerce, healthcare, IoT, and manufacturing — designing and delivering distributed cloud platforms that run day after day. My toolbox revolves around .NET, C#, Microsoft Azure, and modern architectural patterns like messaging systems, actor models, and Infrastructure as Code.
+Distributed platforms that have to keep running after the launch party, across e-commerce, healthcare, IoT and manufacturing. My toolbox:
 
-I believe great systems start with solid foundations — strong engineering, thoughtful design, and teams that genuinely enjoy what they do. Through devbites, I share lessons, experiments, and insights from the field — small “bites” of real-world engineering experience.
+<div class="toolbox not-prose">
+  <div><strong>.NET + C#</strong>On Microsoft Azure.</div>
+  <div><strong>Messaging & events</strong>Retries, idempotency and backpressure decide how your night goes.</div>
+  <div><strong>Actor models</strong>For stateful, highly concurrent workloads.</div>
+  <div><strong>Infrastructure as Code</strong>Environments that are reproducible instead of remembered.</div>
+</div>
+
+## How I work
+
+I like getting the foundations right early: clear boundaries, explicit contracts, and telemetry in place before the first incident rather than after it. Every design has trade-offs, and I’d rather write them down than discover them in production.
+
+Good systems also come from good teams. I like being the steady wingman who digs into the weird bug, spots the quiet risk, and leaves people more confident than before.
+
+## Why devbites
+
+Small “bites” of real-world engineering: lessons, experiments, and the occasional scar. If something here helps you, or you think I got it wrong, [tell me on LinkedIn](https://www.linkedin.com/in/simonberube/).
 
 Serious engineering; relaxed people ✌️
