@@ -10,6 +10,7 @@ import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
 import Logo from "@/assets/logo.svg";
 import LinkButton from "./LinkButton.astro";
 import { SITE } from "@/config";
+import { ME_URL } from "@/constants";
 
 const { pathname } = Astro.url;
 
@@ -74,18 +75,16 @@ const isActive = (path: string) => {
         >
           <li class="col-span-2">
             <a href="/posts" class:list={{ "active-nav": isActive("/posts") }}>
-              /blog
+              /posts
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/tags" class:list={{ "active-nav": isActive("/tags") }}>
-              /tags
+            <a href="/topics" class:list={{ "active-nav": isActive("/topics") }}>
+              /topics
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/about" class:list={{ "active-nav": isActive("/about") }}>
-              /about
-            </a>
+            <a href={ME_URL}>/me ↗</a>
           </li>
           {
             SITE.showArchives && (

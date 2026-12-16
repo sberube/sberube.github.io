@@ -1,5 +1,6 @@
 ---
 import { SITE } from "@/config";
+import { ME_URL } from "@/constants";
 ---
 <section class="mt-10 rounded-md border border-dashed border-muted/50 bg-muted/20 p-4 text-sm leading-snug dark:bg-muted/10">
   <div class="flex items-start gap-4">
@@ -21,7 +22,7 @@ import { SITE } from "@/config";
         I design and deliver cloud systems built to last: 15+ years of .NET and Azure, event-driven messaging, actor models and reliability design.
       </p>
       <p class="mt-2 text-xs opacity-70">
-        <a href="/about" class="underline decoration-dotted underline-offset-4">More about me</a>
+        <a href={ME_URL} class="underline decoration-dotted underline-offset-4">More about me</a>
       </p>
     </div>
   </div>

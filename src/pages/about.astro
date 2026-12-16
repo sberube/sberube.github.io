@@ -1,0 +1,18 @@
+---
+// The About page now lives on the resume site; keep old links working.
+import { ME_URL } from "@/constants";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${ME_URL}`} />
+    <link rel="canonical" href={ME_URL} />
+    <title>About | devbites.info</title>
+  </head>
+  <body>
+    <a href={ME_URL}>About me has moved</a>
+  </body>
+</html>
