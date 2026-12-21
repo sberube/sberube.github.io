@@ -60,9 +60,9 @@ html[data-theme="dark"] {
   }
 }
 
-/* Page column: 768px, growing to 896px on large screens (1280px and up) */
+/* One column width for header, content and footer: 768px, 1024px from 1024px up */
 @utility max-w-app {
-  @apply max-w-3xl xl:max-w-4xl;
+  @apply max-w-3xl lg:max-w-5xl;
 }
 
 .active-nav {
