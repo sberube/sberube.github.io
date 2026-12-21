@@ -15,7 +15,6 @@ import { SITE } from "./src/config";
 // https://astro.build/config
 export default defineConfig({
   site: SITE.website,
-  redirects: { "/tags": "/topics" },
   integrations: [
     sitemap({
       filter: page =>

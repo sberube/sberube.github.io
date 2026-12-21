@@ -3,7 +3,7 @@ import { getCollection } from "astro:content";
 import Main from "@/layouts/Main.astro";
 import Layout from "@/layouts/Layout.astro";
 import Tag from "@/components/Tag.astro";
-import Header from "@/components/Header.astro";
+import BlogHeader from "@/components/BlogHeader.astro";
 import Footer from "@/components/Footer.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import { SITE } from "@/config";
@@ -14,7 +14,7 @@ let tags = getUniqueTags(posts);
 ---
 
 <Layout title={`Topics | ${SITE.title}`}>
-  <Header />
+  <BlogHeader />
   <Main pageTitle="Topics" pageDesc="All the topics covered in posts.">
     <ul>
       {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}

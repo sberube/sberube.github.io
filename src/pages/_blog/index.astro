@@ -1,0 +1,143 @@
+---
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogHeader from "@/components/BlogHeader.astro";
+import Footer from "@/components/Footer.astro";
+import Datetime from "@/components/Datetime.astro";
+import { getPath } from "@/utils/getPath";
+import LinkButton from "@/components/LinkButton.astro";
+import Card from "@/components/Card.astro";
+import getSortedPosts from "@/utils/getSortedPosts";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { SITE } from "@/config";
+import { render } from "astro:content";
+
+const posts = await getCollection("blog");
+
+const sortedPosts = getSortedPosts(posts);
+
+async function enrich(post: CollectionEntry<"blog">) {
+  const { remarkPluginFrontmatter } = await render(post);
+  return {
+    ...post,
+    readingMinutes: remarkPluginFrontmatter.minutesRead,
+    displayTags: post.data.tags.slice(0, 2),
+  };
+}
+
+// The newest post fills the hero, so it is left out of the lists below
+const [newest, ...older] = sortedPosts;
+const latest = newest && (await enrich(newest));
+
+const featuredPosts = await Promise.all(
+  older.filter(({ data }) => data.featured).map(enrich)
+);
+const recentPosts = await Promise.all(
+  older.filter(({ data }) => !data.featured).map(enrich)
+);
+---
+
+<Layout>
+  <BlogHeader />
+  
+  <main id="main-content" data-layout="index">
+    <h1 class="sr-only">{SITE.title}</h1>
+    {
+      latest && (
+        <section id="hero" class="pt-10 pb-4">
+          <div class="window">
+            <div class="window-bar" aria-hidden="true">
+              <span>latest.md</span><i></i><i></i><i></i>
+            </div>
+            <div class="p-5 sm:p-8">
+              <p class="text-sm text-foreground/60" aria-hidden="true">
+                <span class="text-accent">$</span> cat latest.md
+              </p>
+              <h2 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+                <a href={getPath(latest.id, latest.filePath)} class="hover:text-accent">
+                  {latest.data.title}
+                </a>
+                <span class="cursor" aria-hidden="true"></span>
+              </h2>
+              <p class="mt-3 leading-relaxed">{latest.data.description}</p>
+              <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-foreground/70">
+                <Datetime
+                  pubDatetime={latest.data.pubDatetime}
+                  modDatetime={latest.data.modDatetime}
+                  timezone={latest.data.timezone}
+                />
+                <span>{latest.readingMinutes}</span>
+                {latest.data.tags.slice(0, 3).map(tag => (
+                  <a href={`/topics/${tag}/`} class="text-accent hover:underline">
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+              <a
+                href={getPath(latest.id, latest.filePath)}
+                class="mt-5 inline-block rounded-md bg-accent px-4 py-2 text-sm font-bold text-background hover:opacity-90"
+              >
+                Read the post →
+              </a>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      featuredPosts.length > 0 && (        
+        <>
+          <section id="featured" class="pt-12 pb-6">
+            <h2 class="section-title">Featured</h2>
+            <ul>
+              {featuredPosts.map(p => (
+                <Card variant="h3" {...p} readingMinutes={p.readingMinutes} displayTags={p.displayTags} />
+              ))}
+            </ul>
+          </section>
+        </>
+      )
+    }
+
+    {
+      recentPosts.length > 0 && (
+        <section id="recent-posts" class="pt-12 pb-6">
+          <h2 class="section-title">Recent Posts</h2>
+          <ul>
+            {recentPosts.map(
+              (p, index) =>
+                index < SITE.postPerIndex && (
+                  <Card
+                    variant="h3"
+                    {...p}
+                    readingMinutes={p.readingMinutes}
+                    displayTags={p.displayTags}
+                  />
+                )
+            )}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="my-8 text-center">
+      <LinkButton href="/posts/">
+        All Posts
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+      ?.dataset?.layout;
+    if (indexLayout) {
+      sessionStorage.setItem("backUrl", "/");
+    }
+  });
+</script>

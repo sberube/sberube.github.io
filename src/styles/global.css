@@ -41,6 +41,7 @@ html[data-theme="dark"] {
   }
   html {
     @apply overflow-y-scroll scroll-smooth;
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
@@ -161,5 +162,154 @@ body {
   }
   .post-card:hover {
     transform: none;
+  }
+}
+
+/* ===== Resume ===== */
+@layer components {
+  .job {
+    @apply relative border-s-2 border-border/60 ps-5 before:absolute before:-start-[7px] before:top-2 before:size-3 before:rounded-full before:border-2 before:border-accent before:bg-background before:content-[''];
+  }
+  .role + .role {
+    @apply border-t border-dashed border-border/50 pt-5;
+  }
+  .toolbox strong {
+    @apply mb-1 block text-accent;
+  }
+}
+
+/* ===== Navigation motion ===== */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link[aria-current="true"] {
+  color: var(--accent);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu: a dropdown that fades and slides in, without moving the page */
+@media (max-width: 767px) {
+  #menu-items {
+    position: absolute;
+    inset-inline-end: 1rem;
+    top: calc(100% - 0.5rem);
+    z-index: 50;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+  #menu-items[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+/* Sections fade up as they scroll into view */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal-ready .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nav-link::after,
+  #menu-items {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Print / save as PDF: plain white page, no chrome */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  html[data-theme="dark"] {
+    --background: #fff;
+    --foreground: #111;
+    --accent: #1158d1;
+    --border: #bbb;
+    --muted: #ddd;
+    --surface: #fff;
+  }
+  html {
+    font-size: 11.5px;
+  }
+  body {
+    background: #fff !important;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  header,
+  footer,
+  .no-print,
+  .cursor,
+  .window-bar {
+    display: none !important;
+  }
+  .window {
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  section {
+    max-width: none;
+    padding-top: 1rem !important;
+    padding-bottom: 0 !important;
+  }
+  .role,
+  .toolbox > div {
+    break-inside: avoid;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  details summary {
+    display: none;
   }
 }

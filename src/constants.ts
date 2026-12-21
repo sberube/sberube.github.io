@@ -12,8 +12,8 @@ interface Social {
   icon: (_props: Props) => Element;
 }
 
-// The resume site. In local preview it points at the second dev server.
-export const ME_URL = import.meta.env.DEV ? "http://localhost:4322/" : "https://me.devbites.info/";
+// The resume is the home page now, so "about me" links point there.
+export const ME_URL = "/";
 
 export const SOCIALS: Social[] = [
   {
