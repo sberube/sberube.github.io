@@ -8,7 +8,7 @@ import Logo from "@/assets/logo.svg";
 import { SITE } from "@/config";
 
 const links = [
-  ["/approach", "how-i-work"],
+  ["/craft", "how-i-work"],
   ["/experience", "experience"],
   ["/skills", "skills"],
   ["/education", "education"],
@@ -34,7 +34,7 @@ const links = [
     >
       <a
         href="/"
-        class="absolute flex items-center py-2 text-foreground md:static md:my-auto"
+        class="absolute z-[60] flex items-center py-2 text-foreground md:static md:my-auto"
         aria-label={SITE.title}
       >
         <Logo class="h-8 w-auto md:h-10 logo-shadow" />
@@ -42,11 +42,11 @@ const links = [
       </a>
       <nav
         id="nav-menu"
-        class="flex w-full flex-col items-center md:ms-2 md:flex-row md:justify-end md:space-x-1 lg:space-x-4 md:py-0"
+        class="flex w-full flex-col items-center md:ms-3 lg:ms-10 md:flex-row md:justify-end md:py-0"
       >
         <button
           id="menu-btn"
-          class="focus-outline group relative size-10 self-end md:hidden"
+          class="focus-outline group relative z-[60] size-10 self-end md:hidden"
           aria-label="Open Menu"
           aria-expanded="false"
           aria-controls="menu-items"
@@ -59,7 +59,7 @@ const links = [
           class:list={[
             "grid w-44 grid-cols-2 place-content-center gap-2",
             "[&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium [&>li>a]:whitespace-nowrap md:[&>li>a]:px-1 lg:[&>li>a]:px-2 md:[&>li>a]:py-1",
-            "md:mt-0 md:flex md:w-auto md:items-center md:gap-x-1 md:gap-y-0",
+            "md:mt-0 md:flex md:w-full md:items-center md:justify-evenly md:gap-y-0",
           ]}
         >
           {
@@ -73,7 +73,8 @@ const links = [
           }
           {
             SITE.lightAndDarkMode && (
-              <li class="col-span-2 flex items-center justify-center">
+              <li class="menu-foot col-span-2 flex items-center justify-center">
+                <span class="md:hidden">theme</span>
                 <button
                   data-theme-btn
                   class="focus-outline relative size-12 p-4 md:size-8 hover:[&>svg]:stroke-accent"
@@ -87,6 +88,9 @@ const links = [
               </li>
             )
           }
+          <li class="menu-foot md:hidden">
+            <button type="button" data-print-btn class="focus-outline">Save as PDF</button>
+          </li>
         </ul>
       </nav>
     </div>
@@ -125,6 +129,10 @@ const links = [
       })
     );
     document.addEventListener("keydown", e => e.key === "Escape" && setOpen(false));
+    menu.querySelector("[data-print-btn]")?.addEventListener("click", () => {
+      setOpen(false);
+      window.print();
+    });
 
     // Soft shadow once scrolled, and highlight the section being read
     const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-link")];
