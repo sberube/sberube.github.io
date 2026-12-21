@@ -12,6 +12,9 @@ interface Social {
   icon: (_props: Props) => Element;
 }
 
+// The resume is the home page now, so "about me" links point there.
+export const ME_URL = "/";
+
 export const SOCIALS: Social[] = [
   {
     name: "GitHub",

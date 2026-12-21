@@ -2,6 +2,7 @@ import satori from "satori";
 // import { html } from "satori-html";
 import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
+import mark from "./mark";
 
 // const markup = html`<div
 //       style={{
@@ -94,9 +95,9 @@ import loadGoogleFonts from "../loadGoogleFont";
 //     </div>`;
 
 // Dark theme accent (from dark theme root vars) used for glow and details
-const ACCENT = "#eb3fd3"; // mirrors --accent in dark mode
-const BG_DARK_TOP = "#0b1019";
-const BG_DARK_BOTTOM = "#1e2b3c";
+const ACCENT = "#f2b14c"; // mirrors --accent in dark mode
+const BG_DARK_TOP = "#121315";
+const BG_DARK_BOTTOM = "#26272b";
 
 // Create a small star field: generate deterministic pseudo-random stars based on title length
 function buildStars(seedStr) {
@@ -130,30 +131,6 @@ function buildStars(seedStr) {
   return stars;
 }
 
-// Inline favicon path nodes (stroke uses currentColor so set color externally)
-const faviconSvg = {
-  type: "svg",
-  props: {
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: ACCENT,
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    width: 48,
-    height: 48,
-    children: [
-      { type: "path", props: { d: "M0 0h24v24H0z", fill: "none", stroke: "none" } },
-      { type: "path", props: { d: "M12.5 16h-8.5a1 1 0 0 1 -1 -1v-10a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v8" } },
-      { type: "path", props: { d: "M7 20h4" } },
-      { type: "path", props: { d: "M9 16v4" } },
-      { type: "path", props: { d: "M20 21l2 -2l-2 -2" } },
-      { type: "path", props: { d: "M17 17l-2 2l2 2" } },
-    ],
-  },
-};
-
 export default async post => {
   const stars = buildStars(post.data.title + post.data.author);
   // Removed panel design; using global accent border like site OG image
@@ -164,7 +141,7 @@ export default async post => {
       props: {
         style: {
           position: "relative",
-          background: `linear-gradient(160deg, ${BG_DARK_TOP}, ${BG_DARK_BOTTOM} 65%, #152132)`,
+          background: `linear-gradient(160deg, ${BG_DARK_TOP}, ${BG_DARK_BOTTOM} 65%, #1c1d20)`,
           width: "100%",
           height: "100%",
           display: "flex",
@@ -189,7 +166,7 @@ export default async post => {
                 padding: "56px 90px 48px 90px",
                 width: "880px",
                 border: `10px solid ${ACCENT}`,
-                background: "#0d1622ee",
+                background: "#17181bee",
                 boxShadow: `0 12px 40px -10px ${ACCENT}66, 0 0 0 1px #ffffff10`,
                 borderRadius: 34,
               },
@@ -198,7 +175,7 @@ export default async post => {
                   type: "div",
                   props: {
                     style: {
-                      fontSize: 84,
+                      fontSize: 64,
                       fontWeight: 800,
                       lineHeight: 1.06,
                       letterSpacing: "-1.25px",
@@ -252,7 +229,7 @@ export default async post => {
                                 children: SITE.title,
                               },
                             },
-                            faviconSvg,
+                            mark(48, ACCENT),
                           ],
                         },
                       },

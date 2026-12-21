@@ -1,10 +1,10 @@
 export const SITE = {
   website: "https://devbites.info/", // replace this with your deployed domain
   author: "Simon Berube",
-  profile: "https://linkedin.com/simonberube",
-  desc: "Practical insights on building reliable, cloud-native systems with .NET, Azure, and modern distributed architectures.",
-  title: "devbites.info",
-  ogImage: "astropaper-og.jpg",
+  profile: "https://www.linkedin.com/in/simonberube/",
+  desc: "Simon Berube, Cloud Infrastructure Technical Lead. I design and deliver cloud systems built to last, from large IoT platforms to resilient distributed architectures.",
+  title: "Simon Berube | devbites.info",
+  ogImage: "og.png",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 6,

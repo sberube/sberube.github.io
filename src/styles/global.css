@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
 @import "./typography.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -10,17 +11,21 @@ html[data-theme="light"] {
   --accent: #1158d1;
   --muted: #e6e6e6;
   --border: #7cadff;
+  --surface: #ffffff;
 }
 
 html[data-theme="dark"] {
-  --background: #212737;
+  --background: #1c1d20;
   --foreground: #eaedf3;
-  --accent: #eb3fd3;
-  --muted: #7d4f7c;
-  --border: #642451;
+  --accent: #f2b14c;
+  --muted: #6b5a3a;
+  --border: #66502a;
+  --surface: #26272b;
 }
 
 @theme inline {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-surface: var(--surface);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -36,6 +41,7 @@ html[data-theme="dark"] {
   }
   html {
     @apply overflow-y-scroll scroll-smooth;
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply flex min-h-svh flex-col bg-background font-mono text-foreground selection:bg-accent/75 selection:text-background;
@@ -60,7 +66,7 @@ html[data-theme="dark"] {
 
 .active-nav {
   /* @apply underline decoration-wavy decoration-2 underline-offset-4; */
-  @apply text-accent
+  @apply text-accent underline decoration-2 underline-offset-8;
 }
 
 /* Logo shadow utility */
@@ -79,4 +85,231 @@ html[data-theme="dark"] .logo-shadow {
 /* Anything that has been anchored to should have extra scroll margin */
 :target {
   scroll-margin-block: 1rem;
+}
+
+/* ===== Flavor: editor / terminal accents ===== */
+
+/* Faint dot grid with an accent glow at the top of the page */
+body {
+  background-image:
+    radial-gradient(ellipse 70% 22rem at 50% -4rem, color-mix(in srgb, var(--accent) 14%, transparent), transparent),
+    radial-gradient(color-mix(in srgb, var(--foreground) 9%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed, scroll;
+}
+
+@layer components {
+  .window {
+    @apply overflow-hidden rounded-lg border border-border/60 bg-surface/70 shadow-lg shadow-black/10 dark:shadow-black/30;
+  }
+  .window-bar {
+    @apply flex items-center gap-3 border-b border-border/50 px-3 py-2 text-xs text-foreground/60;
+  }
+  .window-bar > span {
+    @apply me-auto truncate;
+  }
+  /* Flat window controls: minimize, maximize, close */
+  .window-bar > i {
+    @apply size-2.5 flex-none;
+    border-bottom: 1.5px solid currentColor;
+  }
+  .window-bar > i:nth-of-type(2) {
+    border: 1.5px solid currentColor;
+  }
+  .window-bar > i:nth-of-type(3) {
+    border: 0;
+    background:
+      linear-gradient(45deg, transparent 43%, currentColor 43% 57%, transparent 57%),
+      linear-gradient(-45deg, transparent 43%, currentColor 43% 57%, transparent 57%);
+  }
+
+  .section-title {
+    @apply text-2xl font-bold;
+  }
+  .section-title::before,
+  .app-prose h2::before {
+    content: "## ";
+    @apply text-accent;
+  }
+
+  .post-card {
+    @apply relative rounded-lg border border-border/40 border-s-4 border-s-accent/70 bg-surface/60 p-4 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-lg hover:shadow-black/10;
+  }
+
+  .toolbox {
+    @apply my-6 grid gap-3 sm:grid-cols-2;
+  }
+  .toolbox > div {
+    @apply rounded-lg border border-border/50 bg-surface/60 p-4 text-sm text-foreground transition hover:border-accent;
+  }
+  .toolbox strong {
+    @apply mb-1 block text-accent;
+  }
+}
+
+.cursor {
+  @apply ms-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] bg-accent;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+  .post-card:hover {
+    transform: none;
+  }
+}
+
+/* ===== Resume ===== */
+@layer components {
+  .job {
+    @apply relative border-s-2 border-border/60 ps-5 before:absolute before:-start-[7px] before:top-2 before:size-3 before:rounded-full before:border-2 before:border-accent before:bg-background before:content-[''];
+  }
+  .role + .role {
+    @apply border-t border-dashed border-border/50 pt-5;
+  }
+  .toolbox strong {
+    @apply mb-1 block text-accent;
+  }
+}
+
+/* ===== Navigation motion ===== */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link[aria-current="true"] {
+  color: var(--accent);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Mobile menu: a dropdown that fades and slides in, without moving the page */
+@media (max-width: 767px) {
+  #menu-items {
+    position: absolute;
+    inset-inline-end: 1rem;
+    top: calc(100% - 0.5rem);
+    z-index: 50;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+  #menu-items[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+/* Sections fade up as they scroll into view */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.reveal-ready .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .nav-link::after,
+  #menu-items {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Print / save as PDF: plain white page, no chrome */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  html[data-theme="dark"] {
+    --background: #fff;
+    --foreground: #111;
+    --accent: #1158d1;
+    --border: #bbb;
+    --muted: #ddd;
+    --surface: #fff;
+  }
+  html {
+    font-size: 11.5px;
+  }
+  body {
+    background: #fff !important;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  header,
+  footer,
+  .no-print,
+  .cursor,
+  .window-bar {
+    display: none !important;
+  }
+  .window {
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+  section {
+    max-width: none;
+    padding-top: 1rem !important;
+    padding-bottom: 0 !important;
+  }
+  .role,
+  .toolbox > div {
+    break-inside: avoid;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  details summary {
+    display: none;
+  }
 }

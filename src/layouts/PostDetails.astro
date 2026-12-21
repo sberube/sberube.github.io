@@ -1,9 +1,8 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
+import BlogHeader from "@/components/BlogHeader.astro";
 import Footer from "@/components/Footer.astro";
-import Tag from "@/components/Tag.astro";
 import IconHash from "@/assets/icons/IconHash.svg";
 import Datetime from "@/components/Datetime.astro";
 import EditPost from "@/components/EditPost.astro";
@@ -86,7 +85,7 @@ const nextPost =
 ---
 
 <Layout {...layoutProps}>
-  <Header />
+  <BlogHeader />
   <BackButton />
   <main
     id="main-content"
@@ -116,7 +115,7 @@ const nextPost =
           {tags.map(tag => (
             <li>
               <a
-                href={`/tags/${tag}/`}
+                href={`/topics/${tag}/`}
                 class="group inline-flex items-center gap-1 rounded bg-muted/40 px-2.5 py-1 text-xs sm:text-sm font-medium tracking-wide uppercase text-foreground/75 transition-colors hover:bg-muted/60 dark:bg-muted/30 dark:hover:bg-muted/50"
               >
                 <IconHash class="inline-block size-4 opacity-60 group-hover:opacity-90" />

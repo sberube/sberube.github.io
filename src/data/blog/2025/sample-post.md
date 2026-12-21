@@ -4,6 +4,7 @@ pubDatetime: 2025-09-20T14:52:16.000-04:00
 modDatetime: 
 title: Here’s some insight for our friend Jeff Goldblum
 featured: false
+draft: true
 tags:
   - jeff-goldblum
   - life-insight
